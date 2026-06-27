@@ -1,0 +1,58 @@
+{
+  "annotations": { "list": [] },
+  "editable": true,
+  "title": "Delivery Pipeline — здоровье",
+  "uid": "delivery-pipeline",
+  "schemaVersion": 39,
+  "version": 1,
+  "time": { "from": "now-3h", "to": "now" },
+  "refresh": "15s",
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Freshness витрины, сек (SLA < 120)",
+      "gridPos": { "h": 6, "w": 8, "x": 0, "y": 0 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "red", "value": 120 }
+            ]
+          }
+        }
+      },
+      "targets": [
+        { "expr": "pipeline_mart_freshness_seconds", "refId": "A" }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Freshness raw, сек",
+      "gridPos": { "h": 6, "w": 8, "x": 8, "y": 0 },
+      "fieldConfig": { "defaults": { "unit": "s" } },
+      "targets": [
+        { "expr": "pipeline_raw_freshness_seconds", "refId": "A" }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Строк в витрине",
+      "gridPos": { "h": 6, "w": 8, "x": 16, "y": 0 },
+      "targets": [
+        { "expr": "pipeline_mart_rows", "refId": "A" }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Объём raw-слоя (строк)",
+      "gridPos": { "h": 9, "w": 24, "x": 0, "y": 6 },
+      "targets": [
+        { "expr": "pipeline_raw_orders_rows", "legendFormat": "orders", "refId": "A" },
+        { "expr": "pipeline_raw_couriers_rows", "legendFormat": "couriers", "refId": "B" }
+      ]
+    }
+  ]
+}

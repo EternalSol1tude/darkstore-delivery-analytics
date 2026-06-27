@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: "Очищенные, типизированные, дедуплицированные события заказов."
+    columns:
+      - name: order_id
+        description: "Идентификатор заказа."
+        tests: [not_null]
+      - name: darkstore_id
+        tests: [not_null]
+      - name: status
+        description: "Нормализованный статус заказа."
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["created", "assigned", "picking", "delivering", "delivered", "cancelled"]
+      - name: event_ts
+        tests: [not_null]
+
+  - name: stg_couriers
+    description: "Очищенные, типизированные, дедуплицированные события курьеров."
+    columns:
+      - name: courier_id
+        tests: [not_null]
+      - name: darkstore_id
+        tests: [not_null]
+      - name: status
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["free", "busy", "offline"]
+      - name: event_ts
+        tests: [not_null]

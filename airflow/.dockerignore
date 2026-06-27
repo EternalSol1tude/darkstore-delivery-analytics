@@ -1,0 +1,7 @@
+# В образ нужен только requirements.txt (см. Dockerfile). Всё остальное —
+# DAG'и, логи, кэш — монтируется томами или не нужно в build-контексте.
+logs/
+dags/
+plugins/
+__pycache__/
+*.pyc

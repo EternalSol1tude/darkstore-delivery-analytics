@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: mart_deficit_hourly
+    description: "Дефицит курьеров (active_orders - available_couriers) по darkstore × hour."
+    columns:
+      - name: darkstore_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_darkstore')
+              field: darkstore_id
+      - name: hour
+        tests: [not_null]
+      - name: active_orders
+        tests: [not_null]
+      - name: available_couriers
+        tests: [not_null]
+      - name: deficit
+        tests: [not_null]
+    tests:
+      # уникальность зерна витрины: один darkstore × один час = одна строка
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [darkstore_id, hour]

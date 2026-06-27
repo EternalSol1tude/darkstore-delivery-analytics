@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: raw
+    database: raw
+    description: "Сырой слой, наполняемый Airflow из озера (MinIO)."
+    tables:
+      - name: raw_orders
+        description: "События жизненного цикла заказов как есть."
+      - name: raw_couriers
+        description: "События смены статуса курьеров как есть."

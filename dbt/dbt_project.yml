@@ -1,0 +1,30 @@
+name: delivery
+version: "1.0.0"
+config-version: 2
+
+profile: delivery
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  delivery:
+    # Все слои живут в базе analytics (см. profiles.yml -> schema).
+    staging:
+      +materialized: view
+    core:
+      +materialized: table
+    marts:
+      +materialized: table
+
+seeds:
+  delivery:
+    darkstores:
+      +column_types:
+        darkstore_id: String
+        name: String
+        city: String

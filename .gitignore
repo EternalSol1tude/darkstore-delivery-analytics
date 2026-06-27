@@ -1,0 +1,25 @@
+# --- секреты / локальная конфигурация ---
+.env
+
+# --- Airflow runtime ---
+airflow/logs/
+
+# --- dbt артефакты ---
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+
+# --- Metabase: встроенные драйверы (~180 МБ) скачиваются на лету ---
+metabase/plugins/*.jar
+
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+
+# --- ОС / редакторы ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+dbt/.user.yml
